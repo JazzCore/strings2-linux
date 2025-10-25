@@ -19,7 +19,6 @@ struct STRING_OPTIONS
 	bool print_interesting = true;
 	bool print_not_interesting = false;
 	bool print_filename = false;
-	bool print_filepath = false;
 	bool print_span = false;
 	bool print_json = false;
 	bool escape_new_lines = false;
@@ -49,7 +48,7 @@ class string_parser
 	
 public:
 	string_parser( STRING_OPTIONS options );
-	bool parse_block( unsigned char* buffer, unsigned int buffer_length, string name_short, string name_long, unsigned long long base_address, unsigned long long passed_offset);
-	bool parse_stream( FILE* fh, string name_short, string name_long, unsigned long long passed_offset);
+	bool parse_block( unsigned char* buffer, unsigned int buffer_length, string name, unsigned long long base_address, unsigned long long passed_offset);
+	bool parse_stream( FILE* fh, string name, unsigned long long passed_offset);
 	~string_parser(void);
 };

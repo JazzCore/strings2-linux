@@ -3,7 +3,7 @@
 
 using namespace nlohmann;
 
-bool string_parser::parse_block(unsigned char* buffer, unsigned int buffer_length, string name_short, string name_long,
+bool string_parser::parse_block(unsigned char* buffer, unsigned int buffer_length, string name,
 	unsigned long long base_address, unsigned long long passed_offset)
 {
 	if( buffer != NULL && buffer_length > 0)
@@ -16,8 +16,7 @@ bool string_parser::parse_block(unsigned char* buffer, unsigned int buffer_lengt
 		{
 			// Output the strings to a json file
 			json j;
-			j["name_short"] = name_short;
-			j["name_long"] = name_long;
+			j["name"] = name;
 			for (int i = 0; i < r_vect.size(); i++)
 			{
 				j["strings"][i]["string"] = std::get<0>(r_vect[i]);
@@ -40,11 +39,8 @@ bool string_parser::parse_block(unsigned char* buffer, unsigned int buffer_lengt
 					!is_interesting && m_options.print_not_interesting)
 				{
 					// Add the prefixes as appropriate
-					if (m_options.print_filepath)
-						this->m_printer->add_string(name_long + ",");
-
 					if (m_options.print_filename)
-						this->m_printer->add_string(name_short + ",");
+						this->m_printer->add_string(name + ",");
 
 					if (m_options.print_string_type)
 						this->m_printer->add_string(std::get<1>(r_vect[i]) + ",");
@@ -74,7 +70,7 @@ string_parser::string_parser(STRING_OPTIONS options)
 	this->m_options = options;
 }
 
-bool string_parser::parse_stream(FILE* fh, string name_short, string name_long, unsigned long long passed_offset)
+bool string_parser::parse_stream(FILE* fh, string name, unsigned long long passed_offset)
 {
 	if( fh != NULL )
 	{
@@ -106,10 +102,10 @@ bool string_parser::parse_stream(FILE* fh, string name_short, string name_long, 
 			{
 				// We have read in the full contents now, lets process it.
 				if( offset > 0 )
-					this->parse_block(buffer, num_read, name_short, name_long + ":offset=" + to_string(offset),
+					this->parse_block(buffer, num_read, name + ":offset=" + to_string(offset),
 						offset, passed_offset);
 				else
-					this->parse_block(buffer, num_read, name_short, name_long, 0, passed_offset);
+					this->parse_block(buffer, num_read, name, 0, passed_offset);
 
 				offset += num_read;
 			}

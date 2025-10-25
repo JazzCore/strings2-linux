@@ -24,7 +24,6 @@ static struct option long_options[] = {
     {"utf", no_argument, 0, 'u'},
     {"json", no_argument, 0, 'j'},
     {"print-file-name", no_argument, 0, 'f'},
-    {"print-file-path", no_argument, 0, 'F'},
     {"print-span", no_argument, 0, 's'},
     {"print-string-type", no_argument, 0, 't'},
     {"offset", required_argument, 0, 'o'},
@@ -47,7 +46,7 @@ int main(int argc, char* argv[])
     int opt;
     int option_index = 0;
 
-    while ((opt = getopt_long(argc, argv, "anwujfFsto:l:b:hv", long_options, &option_index)) != -1) {
+    while ((opt = getopt_long(argc, argv, "anwujfsto:l:b:hv", long_options, &option_index)) != -1) {
         switch (opt) {
             case 'a':
                 options.print_interesting = true;
@@ -70,9 +69,6 @@ int main(int argc, char* argv[])
                 break;
             case 'f':
                 options.print_filename = true;
-                break;
-            case 'F':
-                options.print_filepath = true;
                 break;
             case 's':
                 options.print_span = true;
@@ -154,8 +150,7 @@ int main(int argc, char* argv[])
         printf("  Strings2 extracts all unicode/ascii strings from binary [file(s)] (stdin by default).\n");
 		printf("  On top of the classical strings approach, this version decodes multilingual strings (eg Chinese, Russian, etc) and uses a ML model to suppress noisy uninteresting strings.\n\n");
         printf("Flags:\n");
-        printf(" -f, --print-file-name        Print the filename for each string\n");
-        printf(" -F, --print-file-path        Print the full path and filename for each string\n");
+        printf(" -f, --print-file-name        Print the file path for each string\n");
         printf(" -s, --print-span             Print the file offset span of each string\n");
         printf(" -o, --offset OFFSET          Add offset to all found string offsets. Useful when passing chunks of one file in multiple threads via stdin\n");
 		printf(" -a, --all                    Print both interesting and not interesting strings\n");
@@ -177,7 +172,7 @@ int main(int argc, char* argv[])
             for (string path : input_paths) {
                 FILE* fh = fopen(path.c_str(), "rb");
                 if (fh != NULL) {
-                    parser->parse_stream(fh, std::filesystem::path(path).filename(), path, read_offset);
+                    parser->parse_stream(fh, path, read_offset);
                     fclose(fh);
                 } else {
                     fprintf(stderr, "Error opening file %s: %s.\n", path.c_str(), strerror(errno));
@@ -186,7 +181,7 @@ int main(int argc, char* argv[])
         } else if (piped_input) {
             FILE* fh = fdopen(fileno(stdin), "rb");
             if (fh != NULL) {
-                parser->parse_stream(fh, "piped data", "piped data", read_offset);
+                parser->parse_stream(fh, "piped data", read_offset);
                 fclose(fh);
             } else {
                 fprintf(stderr, "Invalid stream. Error opening the piped input: %s.\n", strerror(errno));
