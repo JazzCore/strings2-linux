@@ -60,35 +60,6 @@ bool string_parser::parse_block(unsigned char* buffer, unsigned int buffer_lengt
 					}
 
 					string s = std::get<0>(r_vect[i]);
-					if (m_options.escape_new_lines)
-					{
-						size_t index = 0;
-						while (true) {
-							/* Locate the substring to replace. */
-							index = s.find("\n", index);
-							if (index == std::string::npos) break;
-
-							/* Make the replacement. */
-							s.replace(index, 1, "\\n");
-
-							/* Advance index forward so the next iteration doesn't pick it up as well. */
-							index += 2;
-						}
-
-						index = 0;
-						while (true) {
-							/* Locate the substring to replace. */
-							index = s.find("\r", index);
-							if (index == std::string::npos) break;
-
-							/* Make the replacement. */
-							s.replace(index, 1, "\\r");
-
-							/* Advance index forward so the next iteration doesn't pick it up as well. */
-							index += 2;
-						}
-					}
-					
 					this->m_printer->add_string(s + "\n");
 				}
 			}

@@ -28,7 +28,6 @@ static struct option long_options[] = {
     {"print-span", no_argument, 0, 's'},
     {"print-string-type", no_argument, 0, 't'},
     {"offset", required_argument, 0, 'o'},
-    {"escape-new-lines", no_argument, 0, 'e'},
     {"min-chars", required_argument, 0, 'l'},
     {"byte-range", required_argument, 0, 'b'},
     {"help", no_argument, 0, 'h'},
@@ -48,7 +47,7 @@ int main(int argc, char* argv[])
     int opt;
     int option_index = 0;
 
-    while ((opt = getopt_long(argc, argv, "anwujfFsto:el:b:hv", long_options, &option_index)) != -1) {
+    while ((opt = getopt_long(argc, argv, "anwujfFsto:l:b:hv", long_options, &option_index)) != -1) {
         switch (opt) {
             case 'a':
                 options.print_interesting = true;
@@ -86,9 +85,6 @@ int main(int argc, char* argv[])
                     stringstream sst(optarg);
                     sst >> read_offset;
                 }
-                break;
-            case 'e':
-                options.escape_new_lines = true;
                 break;
             case 'l':
                 {
@@ -168,7 +164,6 @@ int main(int argc, char* argv[])
         printf(" -u, --utf                    Print only UTF-8 strings\n");
         printf(" -t, --print-string-type      Print the string type\n");
         printf(" -j, --json                   Write output as JSON\n");
-       	printf(" -e, --escape-new-lines       Escape new line characters\n");
         printf(" -l, --min-chars NUM          Minimum number of characters (default: 4)\n");
         printf(" -b, --byte-range RANGE       Scan only the specified byte range (start[:end])\n");
         printf(" -h, --help                   Display this help\n");

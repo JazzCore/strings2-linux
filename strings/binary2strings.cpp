@@ -116,6 +116,15 @@ extracted_string* __attribute__((no_stack_protector)) try_extract_string(const u
 		char_count = 0;
 		while (i < buffer_size && utf_char_len > 0)
 		{
+			if (buffer[i] == '\n' || buffer[i] == '\r')
+			{
+				if (char_count >= min_chars)
+				{
+					return new extracted_string((char*)(buffer + offset), i - offset, TYPE_UTF8, offset, i - 1);
+				}
+				return NULL;
+			}
+			
 			i += utf_char_len;
 			char_count++;
 
@@ -146,6 +155,15 @@ extracted_string* __attribute__((no_stack_protector)) try_extract_string(const u
 	{
 		char16_t c = *(char16_t*)(buffer + i);
 
+		if (c == 0x000A || c == 0x000D)
+		{
+			if (char_count >= min_chars)
+			{
+				return new extracted_string((char16_t*)(buffer + offset), i - offset, TYPE_WIDE_STRING, offset, i - 2);
+			}
+			return NULL;
+		}
+		
 		if (c == 0)
 			break;
 
