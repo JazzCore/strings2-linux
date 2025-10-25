@@ -1,6 +1,7 @@
 #pragma execution_character_set( "utf-8" )
 
 #include "stdafx.h"
+#include "cxxopts.hpp"
 #include "string_parser.h"
 #include <sys/types.h>
 #include "dirent.h"
@@ -24,19 +25,22 @@ int main(int argc, char* argv[])
 	char* filter = NULL;
 
 	bool flag_help = false;
+	bool flag_version = false;
 	bool piped_input = !isatty( fileno( stdin ) );
 	bool flag_recursive = false;
 	unsigned long long read_offset = 0;
 
 	vector<string> input_paths;
-	
+
 	if( argc <= 1 && !piped_input )
 		flag_help = true;
-
+		
 	for( int i = 1; i < argc; i++ )
 	{
 		if (strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "-help") == 0 || strcmp(argv[i], "-h") == 0 || strcmp(argv[i], "--h") == 0)
 			flag_help = true;
+		if (strcmp(argv[i], "--version") == 0 || strcmp(argv[i], "-version") == 0 || strcmp(argv[i], "-v") == 0)
+			flag_version = true;
 		else if (strcmp(argv[i], "-f") == 0)
 			options.print_filename = true;
 		else if (strcmp(argv[i], "-F") == 0)
@@ -183,6 +187,9 @@ int main(int argc, char* argv[])
 		printf(" -l [numchars]\n\tMinimum number of characters that is a valid string.\n\tDefault is 4.\n");
 		printf(" -b [start](:[end])\n\tScan only the specified byte range for strings.\n");
 		printf(" -json\n\tWrites output as json. Many flags are ignored in this mode.\n");
+	}
+	else if (flag_version) {
+		printf("strings2 v%s\n", STRINGS2_VERSION);
 	}
 	else {
 		// Create the string parser object

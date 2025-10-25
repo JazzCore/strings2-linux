@@ -7,4 +7,6 @@
 
 #include <stdio.h>
 
+#define STRINGS2_VERSION "0.3.0"
+
 // TODO: reference additional headers your program requires here
