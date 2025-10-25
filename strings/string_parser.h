@@ -49,7 +49,7 @@ class string_parser
 	
 public:
 	string_parser( STRING_OPTIONS options );
-	bool parse_block( unsigned char* buffer, unsigned int buffer_length, string name_short, string name_long, unsigned long long base_address);
-	bool parse_stream( FILE* fh, string name_short, string name_long);
+	bool parse_block( unsigned char* buffer, unsigned int buffer_length, string name_short, string name_long, unsigned long long base_address, unsigned long long passed_offset);
+	bool parse_stream( FILE* fh, string name_short, string name_long, unsigned long long passed_offset);
 	~string_parser(void);
 };

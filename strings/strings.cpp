@@ -26,6 +26,7 @@ int main(int argc, char* argv[])
 	bool flag_help = false;
 	bool piped_input = !isatty( fileno( stdin ) );
 	bool flag_recursive = false;
+	unsigned long long read_offset = 0;
 
 	vector<string> input_paths;
 	
@@ -42,6 +43,10 @@ int main(int argc, char* argv[])
 			options.print_filepath = true;
 		else if (strcmp(argv[i], "-r") == 0)
 			flag_recursive = true;
+		else if (strcmp(argv[i], "-o") == 0) {
+			std::stringstream sst(argv[i + 1]);
+			sst >> read_offset;
+		}
 		else if (strcmp(argv[i], "-t") == 0)
 			options.print_string_type = true;
 		else if (strcmp(argv[i], "-s") == 0)
@@ -169,6 +174,7 @@ int main(int argc, char* argv[])
 		printf(" -F\n\tPrints the full path and filename for each string.\n");
 		printf(" -s\n\tPrints the file offset or memory address span\n\tof each string.\n");
 		printf(" -t\n\tPrints the string type for each string. UTF8,\n\tor WIDE_STRING.\n");
+		printf(" -o OFFSET\n\tAdd passed offset value to all found strings offsets (-s option).\n\tUseful when passing chunks of one file in multiple threads via stdin\n");
 		printf(" -wide\n\tPrints only WIDE_STRING strings that are encoded\n\tas two bytes per character.\n");
 		printf(" -utf\n\tPrints only UTF8 encoded strings.\n");
 		printf(" -a\n\tPrints both interesting and not interesting strings.\n\tDefault only prints interesting non-junk strings.\n");
@@ -193,7 +199,7 @@ int main(int argc, char* argv[])
 			if( fh != NULL )
 			{
 				// Process the piped input
-				parser->parse_stream(fh, "piped data", "piped data");
+				parser->parse_stream(fh, "piped data", "piped data", read_offset);
 				fclose(fh);
 			}else{
 				// Error
@@ -206,7 +212,7 @@ int main(int argc, char* argv[])
 				FILE* fh = fopen( path.c_str(), "rb" );
 				if( fh != NULL )
 				{
-					parser->parse_stream(fh, std::filesystem::path(path).filename(), path);
+					parser->parse_stream(fh, std::filesystem::path(path).filename(), path, read_offset);
 					fclose(fh);
 				}
 				else {
