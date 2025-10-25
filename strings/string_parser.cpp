@@ -1,4 +1,4 @@
-#include "StdAfx.h"
+#include "stdafx.h"
 #include "string_parser.h"
 
 using namespace nlohmann;
@@ -116,7 +116,7 @@ bool string_parser::parse_stream(FILE* fh, string name_short, string name_long)
 			// Read the stream in blocks of 0x50000, assuming that a string does not border the regions.
 			if (m_options.offset_end > 0)
 			{
-				num_read = fread(buffer, 1, min(BLOCK_SIZE, m_options.offset_end - m_options.offset_start), fh);
+				num_read = fread(buffer, 1, min<uint64_t>(BLOCK_SIZE, m_options.offset_end - m_options.offset_start), fh);
 			}
 			else
 			{
@@ -128,7 +128,7 @@ bool string_parser::parse_stream(FILE* fh, string name_short, string name_long)
 			{
 				// We have read in the full contents now, lets process it.
 				if( offset > 0 )
-					this->parse_block( buffer, num_read, name_short, name_long + ":offset=" + to_string(offset), 0);
+					this->parse_block(buffer, num_read, name_short, name_long + ":offset=" + to_string(offset), 0);
 				else
 					this->parse_block(buffer, num_read, name_short, name_long, 0);
 

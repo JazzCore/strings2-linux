@@ -1,6 +1,5 @@
 #pragma once
 #include <string>
-#include "windows.h"
 #include "print_buffer.h"
 #include "binary2strings.hpp"
 #include "json.hpp"
@@ -10,7 +9,7 @@
 using namespace std;
 
 constexpr auto MAX_STRING_SIZE = 0x2000;
-constexpr auto BLOCK_SIZE = 5e+7; // 50MB
+constexpr uint64_t BLOCK_SIZE = 5e+7; // 50MB
 
 struct STRING_OPTIONS
 {
